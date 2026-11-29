@@ -5,6 +5,5 @@ lightgbm
 joblib
 matplotlib
 seaborn
-ipykernel
-jupyterlab
 streamlit
+ipykernel

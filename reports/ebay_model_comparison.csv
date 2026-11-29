@@ -1,0 +1,5 @@
+Model,MAE ($),RMSE ($),R2,CV error (log scale)
+Baseline (average price),198.988,240.358,-0.046,0.4
+Linear Regression,129.677,174.917,0.446,0.246
+Random Forest,119.718,168.897,0.483,0.231
+LightGBM,119.25,166.9,0.495,0.223
