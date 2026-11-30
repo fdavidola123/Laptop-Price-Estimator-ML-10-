@@ -95,7 +95,7 @@ Charts are saved in the `charts/` folder.
 
 **Price distribution.** Most listings sit between roughly $250 and $500, and the number of listings gradually falls toward $1,000.
 
-![Distribution of laptop prices](charts/08_price_distribution.png)
+![Distribution of laptop prices](charts/cleaned/08_price_distribution.png)
 
 **Correlation heatmap.** Processor generation has the strongest link with price (0.50). Storage (0.24), RAM (0.16) and screen size (0.16) matter less on their own. RAM and storage are correlated with each other (0.58).
 
