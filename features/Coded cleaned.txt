@@ -1,0 +1,68 @@
+
+import pandas as pd
+import numpy as np
+import re
+
+# Load the dataset
+df = pd.read_csv("cleaned.csv")
+
+# Convert RAM into numerical values
+def get_ram(value):
+    match = re.search(r'(\d+)', str(value))
+    if match:
+        number = float(match.group(1))
+        return number if number <= 128 else np.nan
+    return np.nan
+
+df["RAM_GB"] = df["RAM"].apply(get_ram)
+
+# Extract storage capacity
+def get_storage(value):
+    matches = re.findall(
+        r'(\d+(?:\.\d+)?)\s*(TB|GB)',
+        str(value), re.I
+    )
+    if not matches:
+        return np.nan
+    return max(
+        float(n) * (1024 if unit.upper() == "TB" else 1)
+        for n, unit in matches
+    )
+
+df["Storage_GB"] = df["Product_Description"].apply(get_storage)
+
+# Extract screen resolution
+def get_resolution(value):
+    match = re.search(r'(\d{3,4})\s*x\s*(\d{3,4})',
+                      str(value), re.I)
+    if match:
+        width = int(match.group(1))
+        height = int(match.group(2))
+        return width, height, width * height
+    return np.nan, np.nan, np.nan
+
+df[["Resolution_Width", "Resolution_Height",
+    "Resolution_Pixels"]] = pd.DataFrame(
+    df["Resolution"].apply(get_resolution).tolist(),
+    index=df.index
+)
+
+# Encode categorical variables
+categorical = [
+    "Brand", "Processor", "GPU",
+    "GPU_Type", "Condition", "Resolution"
+]
+
+df_encoded = pd.get_dummies(
+    df,
+    columns=categorical,
+    dummy_na=True,
+    dtype=int
+)
+
+# Save the engineered dataset
+df_encoded.to_csv("laptop_features_engineered.csv",
+                  index=False)
+
+print(df_encoded.head())
+print("Feature engineering completed!")
